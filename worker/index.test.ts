@@ -10,6 +10,13 @@ describe('canonicalRedirect', () => {
     );
   });
 
+  it('sends the new shuns.fyi hosts to the canonical www.shuns.site for now', () => {
+    expect(canonicalRedirect(new URL('https://shuns.fyi/x?y=1'))).toBe(
+      'https://www.shuns.site/x?y=1',
+    );
+    expect(canonicalRedirect(new URL('https://www.shuns.fyi/'))).toBe('https://www.shuns.site/');
+  });
+
   it('leaves the canonical host and unrelated hosts alone', () => {
     expect(canonicalRedirect(new URL('https://www.shuns.site/'))).toBeNull();
     expect(canonicalRedirect(new URL('https://feed.shuns.site/'))).toBeNull();

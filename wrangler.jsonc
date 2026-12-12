@@ -15,5 +15,9 @@
   "routes": [
     { "pattern": "shuns.site", "custom_domain": true },
     { "pattern": "www.shuns.site", "custom_domain": true },
+    // shuns.fyi replaces shuns.site (which lapses 2027-01-07). Step 1 only attaches the new
+    // hosts and redirects them to www.shuns.site; step 2 makes www.shuns.fyi canonical.
+    { "pattern": "shuns.fyi", "custom_domain": true },
+    { "pattern": "www.shuns.fyi", "custom_domain": true },
   ],
 }
