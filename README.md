@@ -1,6 +1,6 @@
-# shuns.site
+# shuns.fyi
 
-Shun 的個人網站：翻唱、AI 專案、攝影。Astro 純靜態網站，部署在 Cloudflare Workers 的靜態資產：https://shuns.site
+Shun 的個人網站：翻唱、AI 專案、攝影。Astro 純靜態網站，部署在 Cloudflare Workers 的靜態資產：https://www.shuns.fyi（舊網域 shuns.site 會 301 轉過來，2027-01-07 到期）
 
 ## 本機開發
 

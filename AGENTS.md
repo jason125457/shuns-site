@@ -1,6 +1,6 @@
 # AGENTS.md
 
-shuns.site：Shun 的作品集網站（翻唱、AI 專案、攝影）。和 Personal Feed（`G:\Claude\project\mywebsite`）是不同的 codebase。
+shuns.fyi（舊網域 shuns.site）：Shun 的作品集網站（翻唱、AI 專案、攝影）。和 Personal Feed（`G:\Claude\project\mywebsite`）是不同的 codebase。
 
 ## 先讀
 
