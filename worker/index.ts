@@ -1,6 +1,7 @@
 import { canonicalRedirect } from './redirect';
 
-// Runs in front of the static assets only to move shuns.site visitors to www.shuns.site.
+// Runs in front of the static assets only to move visitors on shuns.fyi and the old
+// shuns.site hosts to www.shuns.fyi.
 // Everything else is served straight from dist/ through the ASSETS binding.
 
 interface Env {

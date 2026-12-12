@@ -1,4 +1,6 @@
-# 個人網站 shuns.site — 交接說明
+# 個人網站 shuns.fyi — 交接說明
+
+> 2026-12-12 起網域改為 **shuns.fyi**（Cloudflare Registrar，續到 2029-12-12）。www.shuns.fyi 是主網址，shuns.fyi、shuns.site、www.shuns.site 都 301 轉過來。shuns.site 在 GoDaddy 沒續約，2027-01-07 到期。下面是當初用 shuns.site 時的紀錄。
 
 > 由「Personal Feed 資訊網」對話整理（2026-10-25）。新對話請先完整讀完本檔再動手。
 > 使用者偏好：**一律用繁體中文回答**；所有服務必須**免費方案、不綁信用卡**。

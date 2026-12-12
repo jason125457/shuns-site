@@ -1,6 +1,6 @@
 name: Deploy
 
-# Publishes the static site to Cloudflare (shuns.site) whenever main changes.
+# Publishes the static site to Cloudflare (www.shuns.fyi) whenever main changes.
 # The full CI check runs first so a broken commit never ships.
 on:
   push:

@@ -1,6 +1,7 @@
 {
   // Static site from dist/. A tiny Worker (worker/index.ts) runs first only to redirect
-  // shuns.site to the canonical www.shuns.site; every other request goes to the assets.
+  // shuns.fyi and the old shuns.site hosts to the canonical www.shuns.fyi; every other
+  // request goes to the assets.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shuns-site",
   "main": "worker/index.ts",
@@ -11,12 +12,11 @@
     "not_found_handling": "none",
     "run_worker_first": true,
   },
-  // Personal Feed lives on feed.shuns.site. www is canonical; the apex redirects to it.
+  // Personal Feed lives on feed.shuns.fyi. www.shuns.fyi is canonical; the apex and both
+  // shuns.site hosts redirect to it. Drop the shuns.site routes after it lapses on 2027-01-07.
   "routes": [
     { "pattern": "shuns.site", "custom_domain": true },
     { "pattern": "www.shuns.site", "custom_domain": true },
-    // shuns.fyi replaces shuns.site (which lapses 2027-01-07). Step 1 only attaches the new
-    // hosts and redirects them to www.shuns.site; step 2 makes www.shuns.fyi canonical.
     { "pattern": "shuns.fyi", "custom_domain": true },
     { "pattern": "www.shuns.fyi", "custom_domain": true },
   ],

@@ -6,7 +6,7 @@
   name: LINE AI 記帳
   summary: 在 LINE 用一句話記帳，Gemini 自動抓出項目、金額和類別並寫進 Google Sheets，再由網頁儀表板整理成個人財務總覽。
   tech: [Google Apps Script, Gemini API, LINE Messaging API, Google Sheets]
-  url: https://money.shuns.site
+  url: https://money.shuns.fyi
   repo: https://github.com/jason125457/old-account
   screenshot: ../assets/projects/money.png
   order: 1
