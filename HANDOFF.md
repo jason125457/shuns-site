@@ -4,7 +4,6 @@
 
 > 由「Personal Feed 資訊網」對話整理（2026-10-25）。新對話請先完整讀完本檔再動手。
 > 使用者偏好：**一律用繁體中文回答**；所有服務必須**免費方案、不綁信用卡**。
-> 全域規則（~/.claude/CLAUDE.md）：任何 UI/UX 設計工作，先用 `ui-ux-pro-max` skill 產生設計系統再實作。
 
 ## 目標
 
@@ -20,7 +19,7 @@
 
 - **Astro**（純靜態、免資料庫），部署到 **Cloudflare Workers 靜態資產**（免費）。
 - 新開獨立資料夾 `G:\Claude\project\shuns-site`（就是本資料夾）與獨立 GitHub repo（使用者帳號 `jason125457`）。
-- 設計：用 ui-ux-pro-max 產生**和資訊網不同**、更有個人特色的風格；做之前可問使用者有沒有參考網站。
+- 設計：規範已定案，見 `design-system/MASTER.md`。
 - 可參考資訊網的 Cloudflare 自動部署做法：GitHub Actions `deploy.yml` + `CLOUDFLARE_API_TOKEN`（使用者已會建立 Cloudflare API token）。
 
 ## 網域規劃（使用者已同意）
@@ -28,16 +27,8 @@
 | 網址                                              | 內容                                                           |
 | ------------------------------------------------- | -------------------------------------------------------------- |
 | `shuns.site`、`www.shuns.site`                    | 個人網站（本專案）                                             |
-| `feed.shuns.site`                                 | Personal Feed 資訊網（**需從目前的 `www.shuns.site` 搬過去**） |
+| `feed.shuns.fyi` | Personal Feed 資訊網（`feed.shuns.site` 到 2027-01-07 前也能用） |
 | `money`／`guitar`／`asset`／`asset-v2.shuns.site` | 其他既有工具，維持不動                                         |
-
-### 資訊網搬家步驟（在 `G:\Claude\project\mywebsite` 做，順序很重要）
-
-1. `wrangler.jsonc`：`routes` 改成 `feed.shuns.site`（custom_domain），`vars.APP_URL` 改成 `https://feed.shuns.site`。
-2. `supabase/config.toml`：`site_url` 與 `additional_redirect_urls` 改成 `https://feed.shuns.site`，然後 `npx supabase config push`（先 `echo n |` 看差異，只應改這兩項）。
-3. 走 PR → CI → 合併，GitHub Actions 會自動部署到 Cloudflare。
-4. 確認 `https://feed.shuns.site` 正常、登入信連結回到新網址後，`www.shuns.site` 才空出來給個人網站。
-   注意：Cloudflare 綁 custom domain 時，若該 hostname 已有手動 DNS 紀錄會失敗（之前 www 就遇過，由使用者手動刪除）。
 
 ## 可以「串」的點子（之後再做，非必要）
 
