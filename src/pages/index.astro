@@ -1,121 +1,149 @@
 ---
-import CoverCard from '../components/CoverCard.astro';
+import { Image } from 'astro:assets';
+import guitar from '../assets/photos/electric-guitar.jpg';
+import CoverPlayer from '../components/CoverPlayer.astro';
+import Gallery from '../components/Gallery.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
-import InstagramGrid from '../components/InstagramGrid.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCovers, getPhotos, getProjects } from '../lib/content';
+import { getCovers, getGallery, getProjects } from '../lib/content';
+import { GITHUB_PROFILE, INSTAGRAM_PROFILE, YOUTUBE_CHANNEL } from '../lib/links';
+import { paletteAttr, scenes } from '../lib/scenes';
 
-const YOUTUBE_CHANNEL = 'https://www.youtube.com/@shun1989';
-const INSTAGRAM_PROFILE = 'https://www.instagram.com/shun__098/';
-
-const [covers, projects, photos] = await Promise.all([getCovers(), getProjects(), getPhotos()]);
+const [covers, projects, gallery] = await Promise.all([getCovers(), getProjects(), getGallery()]);
+const profiles = [
+  { href: YOUTUBE_CHANNEL, label: 'YouTube' },
+  { href: INSTAGRAM_PROFILE, label: 'Instagram' },
+  { href: GITHUB_PROFILE, label: 'GitHub' },
+];
 ---
 
 <BaseLayout>
   <Hero />
 
-  <section id="covers" class="container section" aria-labelledby="covers-title">
-    <p class="meta">01 ▸ covers ▸ {covers.length}</p>
-    <h2 id="covers-title">翻唱</h2>
-    {covers.length === 0 ? (
-      <p class="placeholder">還沒有加入翻唱。</p>
-    ) : (
-      <div class="cover-grid">
-        {covers.map((cover) => (
-          <CoverCard cover={cover} />
-        ))}
-      </div>
-    )}
-    <a class="button more" href={YOUTUBE_CHANNEL} target="_blank" rel="noopener">
-      <Icon name="youtube-logo" size={18} />
-      更多翻唱在 YouTube
-      <Icon name="arrow-up-right" size={16} />
-      <span class="sr-only">（另開新視窗）</span>
-    </a>
-  </section>
+  {covers.length > 0 && <CoverPlayer covers={covers} />}
 
-  <section id="projects" class="container section" aria-labelledby="projects-title">
-    <p class="meta">02 ▸ projects ▸ {projects.length}</p>
-    <h2 id="projects-title">AI 專案</h2>
-    <div class="project-grid">
-      {projects.map((project, i) => (
-        <ProjectCard project={project} index={i + 1} />
+  <section
+    id="projects"
+    class="scene"
+    aria-labelledby="projects-title"
+    data-palette={paletteAttr(scenes.projects)}
+  >
+    <h2 id="projects-title" class="dissolve">
+      AI 專案
+    </h2>
+    <div class="projects">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
       ))}
     </div>
   </section>
 
-  <section id="photos" class="container section" aria-labelledby="photos-title">
-    <p class="meta">03 ▸ photos ▸ {photos.length}</p>
-    <h2 id="photos-title">攝影</h2>
-    {photos.length === 0 ? (
-      <p class="placeholder">還沒有加入照片。</p>
-    ) : (
-      <InstagramGrid photos={photos} />
-    )}
-    <a class="button more" href={INSTAGRAM_PROFILE} target="_blank" rel="noopener">
-      <Icon name="instagram-logo" size={18} />
-      更多作品在 Instagram
-      <Icon name="arrow-up-right" size={16} />
-      <span class="sr-only">（另開新視窗）</span>
-    </a>
-  </section>
+  {gallery.length > 0 && (
+    <section
+      id="photos"
+      class="scene"
+      aria-labelledby="photos-title"
+      data-palette={paletteAttr(scenes.photos)}
+    >
+      <div class="heading dissolve">
+        <h2 id="photos-title">攝影</h2>
+        <a class="link" href={INSTAGRAM_PROFILE} target="_blank" rel="noopener">
+          更多照片在 Instagram
+          <Icon name="arrow-up-right" size={16} />
+          <span class="sr-only">（另開新視窗）</span>
+        </a>
+      </div>
+      <Gallery photos={gallery} />
+    </section>
+  )}
 
-  <section id="about" class="container section" aria-labelledby="about-title">
-    <p class="meta">04 ▸ about</p>
-    <h2 id="about-title">關於</h2>
-    <p class="placeholder">建置中：自我介紹與聯絡方式</p>
+  <section
+    id="about"
+    class="scene about"
+    aria-labelledby="about-title"
+    data-palette={paletteAttr(scenes.about)}
+  >
+    <div class="about-text">
+      <h2 id="about-title">關於</h2>
+      <p>我是 Shun。平常彈吉他翻唱喜歡的歌，想到什麼好用的就動手做成小工具，出門會帶著相機。</p>
+      <ul>
+        {profiles.map(({ href, label }) => (
+          <li>
+            <a class="link" href={href} target="_blank" rel="noopener">
+              {label}
+              <Icon name="arrow-up-right" size={18} />
+              <span class="sr-only">（另開新視窗）</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Image
+      src={guitar}
+      alt="Shun 坐著彈紅黑漸層的電吉他，身後靠牆放著一把木吉他"
+      widths={[640, 960, 1152]}
+      sizes="(min-width: 1000px) 55vw, 100vw"
+      format="webp"
+      quality={85}
+    />
   </section>
 </BaseLayout>
 
-<script>
-  import { enhanceYouTubeFacades } from '../lib/youtube-player';
-
-  enhanceYouTubeFacades();
-</script>
-
 <style>
-  .section {
-    padding-block: var(--space-8);
-    border-top: 1px solid var(--border);
-  }
-
-  .section h2 {
-    margin-block: var(--space-1) var(--space-4);
-    font-family: var(--font-serif-tc);
-    font-size: var(--text-xl);
-  }
-
-  .cover-grid {
+  .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-    gap: var(--space-6) var(--space-3);
+    gap: var(--space-12);
+    margin-top: var(--space-4);
   }
 
-  .project-grid {
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .about {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-6);
+  }
+
+  .about-text p {
+    max-width: 22em;
+    margin-block: var(--space-3) var(--space-4);
+    font-size: var(--text-lg);
+    line-height: 1.8;
+  }
+
+  .about-text ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    font-size: var(--text-md);
+  }
+
+  .about :global(img) {
+    width: 100%;
+    height: auto;
+    box-shadow: var(--shadow-float);
   }
 
   @media (min-width: 768px) {
-    .project-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-6);
+    .projects {
+      gap: var(--space-16);
     }
   }
 
-  .more {
-    margin-top: var(--space-6);
-  }
-
-  .placeholder {
-    color: var(--fg-muted);
-  }
-
-  @media (min-width: 640px) {
-    .section {
-      padding-block: var(--space-12);
+  @media (min-width: 1000px) {
+    .about {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-8);
+      align-items: center;
+      min-height: calc(100svh - 4rem);
     }
   }
 </style>

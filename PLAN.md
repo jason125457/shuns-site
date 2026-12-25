@@ -1,18 +1,19 @@
 # shuns.site 實作計畫
 
-> 2026-10-25 擬定。前提請見 `HANDOFF.md`，視覺規範請見 `design-system/MASTER.md`（A「底片暗房」）。
+> 2026-10-25 擬定。前提請見 `HANDOFF.md`，視覺規範請見 `design-system/MASTER.md`（2026-12-24 起改為「迷霧」，下面提到的深淺色切換、拍立得、IG 嵌入是舊版的紀錄）。
 
 ## 已確定的決定
 
 - **內容**：首頁單頁捲動，依序是開場 → 🎸 翻唱 → 🤖 AI 專案 → 📷 攝影 → 關於／聯絡。之後內容多了，再把翻唱、攝影拆成獨立頁。
 - **AI 專案只放兩個**：記帳工具（money.shuns.site，GitHub `jason125457/old-account`）、Guitar 工具「指板靈感本」（guitar.chordy.site，GitHub `jason125457/guitar-idea-pad`）。私人 repo 不放 GitHub 連結。
 - **技術**：Astro ＋ TypeScript，純靜態輸出，樣式用原生 CSS ＋ 設計 token（不另外裝 Tailwind／UI 套件，相依套件越少越好）。部署到 Cloudflare Workers 的靜態資產（免費、不綁卡），由 GitHub Actions 自動部署。
-- **資料**：三個 YAML 清單檔，加上 Astro content collections 的 schema 驗證。少填欄位或網址格式錯誤時，build 會直接失敗，錯誤不會上線。
+- **資料**：四個 YAML 清單檔，加上 Astro content collections 的 schema 驗證。少填欄位或網址格式錯誤時，build 會直接失敗，錯誤不會上線。
 
 ```
 src/data/covers.yaml     # 曲名、原唱、YouTube 網址、日期、心得
 src/data/projects.yaml   # 名稱、介紹、技術、網站、GitHub（選填）、截圖
-src/data/photos.yaml     # IG 貼文網址、（選填）說明
+src/data/gallery.yaml    # 照片檔、內容描述、地點、（選填）年月、排序
+src/data/photos.yaml     # IG 貼文網址、（選填）說明；舊版用，目前沒有使用
 ```
 
 ## 階段

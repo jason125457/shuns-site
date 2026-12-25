@@ -1,31 +1,26 @@
-/* Design tokens for direction A「底片暗房」. Source of truth: design-system/MASTER.md. */
+/* Design tokens. Source of truth: design-system/MASTER.md. */
 
 :root {
-  --bg: #f3ebdd;
-  --surface: #fbf6ee;
-  --fg: #2a241d;
-  --fg-muted: #5b4f42;
-  --accent: #9c4421;
-  --on-accent: #fbf6ee;
-  --accent-2: #3f6e6f;
-  --border: #d9cbb3;
-  --frame: #ffffff;
-  --tone-sand: #c9a77c;
-  --grain-opacity: 0.06;
+  /* The three haze colours. haze.ts replaces them as scenes and songs change. */
+  --haze-deep: #150c1f;
+  --haze-mid: #4c1a45;
+  --haze-glow: #8c2f45;
 
-  --font-display: 'Fraunces', 'Noto Serif TC', Georgia, serif;
-  --font-serif-tc: 'Noto Serif TC', 'Fraunces', serif;
-  --font-body:
-    'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei',
-    sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --bg: #120d1c;
+  --fg: #f7f2fa;
+  --fg-muted: #d8cee0;
+  --line: rgb(247 242 250 / 28%);
 
-  --text-xs: 0.75rem;
+  --font-name: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+
   --text-sm: 0.875rem;
   --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem);
+  --text-heading: clamp(2.5rem, 1.75rem + 3.2vw, 4.75rem);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -34,54 +29,17 @@
   --space-6: 3rem;
   --space-8: 4rem;
   --space-12: 6rem;
+  --space-16: 9rem;
 
-  --content-max: 1100px;
-  --prose-max: 68ch;
-  --radius: 4px;
-  --header-h: 3.75rem;
+  /* Distance from the screen edge to the content. */
+  --edge: clamp(1.25rem, 4vw, 4.5rem);
+  --page-max: 100rem;
+  --header-h: 3.5rem;
 
-  --dur-fast: 200ms;
-  --dur-base: 300ms;
+  --shadow-float: 0 2.5rem 5rem -1.5rem rgb(5 2 12 / 70%);
+
+  --dur-fast: 180ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  color-scheme: light;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --text-2xl: 2.5rem;
-  }
-}
-
-/* Dark room: warm black, paper-coloured text. Follows the system unless the visitor picked light. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #1a1714;
-    --surface: #24201c;
-    --fg: #ede3d2;
-    --fg-muted: #b8aa96;
-    --accent: #e08a5e;
-    --on-accent: #1a1714;
-    --accent-2: #7fb0ae;
-    --border: #3a332c;
-    --frame: #2e2924;
-    --tone-sand: #8a6f4f;
-    --grain-opacity: 0.08;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme='dark'] {
-  --bg: #1a1714;
-  --surface: #24201c;
-  --fg: #ede3d2;
-  --fg-muted: #b8aa96;
-  --accent: #e08a5e;
-  --on-accent: #1a1714;
-  --accent-2: #7fb0ae;
-  --border: #3a332c;
-  --frame: #2e2924;
-  --tone-sand: #8a6f4f;
-  --grain-opacity: 0.08;
   color-scheme: dark;
 }

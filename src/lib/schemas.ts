@@ -61,6 +61,20 @@ export const photoSchema = z.strictObject({
   caption: z.string().trim().max(100).optional(),
 });
 
+/** Photos hosted on the site itself; `image` is added in content.config.ts, where Astro can resolve files. */
+export const gallerySchema = z.strictObject({
+  id,
+  alt: z.string().trim().min(1).max(100),
+  place: z.string().trim().min(1),
+  /** Leave out when the date is not known. */
+  month: z
+    .string()
+    .regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, '拍攝年月的格式是 2026-11')
+    .optional(),
+  /** Lower comes first; photos are shown one at a time. */
+  order: z.int(),
+});
+
 export type Cover = z.output<typeof coverSchema>;
 export type Project = z.output<typeof projectSchema>;
 export type Photo = z.output<typeof photoSchema>;

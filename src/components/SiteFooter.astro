@@ -3,23 +3,14 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container row">
-    <p class="meta">© {year} Shun ▸ shuns.fyi</p>
-    <p class="meta">Developed in the dark room</p>
-  </div>
+  <p class="muted">© {year} Shun</p>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: var(--space-12);
-    border-top: 1px solid var(--border);
-  }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-3);
-    padding-block: var(--space-4);
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding: 0 var(--edge) var(--space-4);
+    font-size: var(--text-sm);
   }
 </style>

@@ -1,6 +1,4 @@
 ---
-import ThemeToggle from './ThemeToggle.astro';
-
 const links = [
   { href: '#covers', label: '翻唱' },
   { href: '#projects', label: '專案' },
@@ -9,95 +7,86 @@ const links = [
 ];
 ---
 
-<header class="site-header" data-site-header>
-  <div class="container bar">
-    <a class="brand" href="/">
-      Shun
-    </a>
-    <nav aria-label="主要導覽">
-      <ul>
-        {links.map((link) => (
-          <li>
-            <a href={link.href}>{link.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <ThemeToggle />
-  </div>
+<header class="site-header">
+  <a class="brand" href="#main" data-brand>
+    Shun
+  </a>
+  <nav aria-label="主要導覽">
+    <ul>
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </header>
 
 <script>
-  // Thin bottom rule once the page has scrolled, so the bar separates from content.
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const sentinel = document.createElement('div');
-  sentinel.setAttribute('aria-hidden', 'true');
-  document.body.prepend(sentinel);
-  new IntersectionObserver(([entry]) => {
-    header?.classList.toggle('is-scrolled', !entry.isIntersecting);
-  }).observe(sentinel);
+  // The first screen already says the name in huge type, so the bar only shows it after that.
+  const brand = document.querySelector<HTMLElement>('[data-brand]');
+  const heroName = document.querySelector('[data-hero-name]');
+  if (brand && heroName) {
+    new IntersectionObserver(([entry]) => {
+      brand.hidden = entry.isIntersecting;
+    }).observe(heroName);
+  }
 </script>
 
 <style>
   .site-header {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0 0 auto;
     z-index: 50;
-    background: var(--bg);
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--dur-base) var(--ease-out);
-  }
-
-  .site-header.is-scrolled {
-    border-bottom-color: var(--border);
-  }
-
-  .bar {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    justify-content: flex-end;
     height: var(--header-h);
+    padding-inline: var(--edge) calc(var(--edge) - 0.75rem);
+  }
+
+  /* Darkens whatever scrolls under the menu; fades out so there is no visible bar. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -2.5rem;
+    z-index: -1;
+    background: linear-gradient(var(--haze-deep), transparent);
+    opacity: 0.9;
+    pointer-events: none;
   }
 
   .brand {
     margin-right: auto;
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 500;
-    color: var(--fg);
+    padding-block: 0.6rem;
+    font-family: var(--font-name);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
     text-decoration: none;
   }
 
   ul {
     display: flex;
-    gap: var(--space-1);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   nav a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    padding-inline: 0.375rem;
-    color: var(--fg-muted);
-    font-size: var(--text-sm);
+    padding-inline: 0.75rem;
     text-decoration: none;
-    transition: color var(--dur-fast) var(--ease-out);
   }
 
   nav a:hover {
-    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
   }
 
   @media (min-width: 640px) {
-    ul {
-      gap: var(--space-3);
-    }
-
     nav a {
-      font-size: var(--text-base);
+      padding-inline: 1rem;
     }
   }
 </style>
