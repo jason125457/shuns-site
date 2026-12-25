@@ -14,6 +14,12 @@ export async function getProjects() {
     .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-Hant'));
 }
 
+/** By `order`; Astro itself sorts entries by id. */
+export async function getGallery() {
+  const gallery = await getCollection('gallery');
+  return gallery.map((entry) => entry.data).sort((a, b) => a.order - b.order);
+}
+
 /** In the order they appear in photos.yaml. */
 export async function getPhotos() {
   const photos = await getCollection('photos');

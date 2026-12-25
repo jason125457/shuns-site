@@ -1,0 +1,259 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCoverPalette } from '../lib/cover-palette';
+import { formatMonth } from '../lib/date';
+import { YOUTUBE_CHANNEL } from '../lib/links';
+import { paletteAttr } from '../lib/scenes';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Newest first; the first one is on the screen when the page opens. */
+  covers: CollectionEntry<'covers'>['data'][];
+}
+
+const { covers } = Astro.props;
+const palettes = await Promise.all(
+  covers.map(async (cover) => paletteAttr(await getCoverPalette(cover.youtube.id))),
+);
+const [latest] = covers;
+const thumbnail = (id: string, size: string) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+---
+
+<section
+  id="covers"
+  class="scene"
+  aria-labelledby="covers-title"
+  data-palette={palettes[0]}
+  data-cover-player
+>
+  <h2 id="covers-title" class="dissolve title">
+    翻唱
+  </h2>
+
+  {/* Everything here is a plain YouTube link until JS turns it into a player, on click only. */}
+  <div class="stage dissolve" data-stage>
+    <div class="screen" data-screen>
+      <a href={latest.youtube.url} target="_blank" rel="noopener" data-play-latest>
+        {/* Not every upload has the large thumbnail, hence the fallback. */}
+        <img
+          src={thumbnail(latest.youtube.id, 'maxresdefault')}
+          onerror={`this.onerror=null;this.src='${thumbnail(latest.youtube.id, 'hqdefault')}'`}
+          alt=""
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="play">
+          <Icon name="play" size={32} />
+        </span>
+        <span class="sr-only">
+          播放 {latest.title}，{latest.artist}
+        </span>
+      </a>
+    </div>
+    <div class="now">
+      <p aria-live="polite">
+        <span class="now-title" data-now-title>
+          {latest.title}
+        </span>
+        <span class="muted" data-now-artist>
+          {latest.artist}
+        </span>
+      </p>
+      <a class="link" href={latest.youtube.url} target="_blank" rel="noopener" data-now-link>
+        在 YouTube 看
+        <Icon name="arrow-up-right" size={16} />
+        <span class="sr-only">（另開新視窗）</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="list dissolve">
+    <ol>
+      {covers.map((cover, i) => (
+        <li>
+          <a
+            class="row"
+            href={cover.youtube.url}
+            target="_blank"
+            rel="noopener"
+            aria-current={i === 0 ? 'true' : undefined}
+            data-cover={cover.youtube.id}
+            data-title={cover.title}
+            data-artist={cover.artist}
+            data-colours={palettes[i]}
+          >
+            <span class="row-title">{cover.title}</span>
+            <span class="row-meta">
+              {cover.artist}，{formatMonth(cover.date)}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <a class="link more" href={YOUTUBE_CHANNEL} target="_blank" rel="noopener">
+      更多翻唱在 YouTube
+      <Icon name="arrow-up-right" size={16} />
+      <span class="sr-only">（另開新視窗）</span>
+    </a>
+  </div>
+</section>
+
+<script>
+  import { enhanceCoverPlayer } from '../lib/cover-player';
+
+  enhanceCoverPlayer();
+</script>
+
+<style>
+  .title {
+    margin-bottom: var(--space-3);
+  }
+
+  .screen {
+    aspect-ratio: 16 / 9;
+    background: #000;
+    box-shadow: var(--shadow-float);
+  }
+
+  .screen a {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+
+  .screen img,
+  .screen :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+
+  .play {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    background: var(--fg);
+    color: var(--bg);
+    transition: width var(--dur-fast) var(--ease-out);
+  }
+
+  .screen a:hover .play {
+    width: 6.5rem;
+  }
+
+  .now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .now-title {
+    margin-right: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+  }
+
+  .list {
+    margin-top: var(--space-4);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    padding-block: 0.5rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .row-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    color: var(--fg-muted);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .row-meta {
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+
+  .row:hover .row-title,
+  .row[aria-current] .row-title {
+    color: var(--fg);
+  }
+
+  .row:hover .row-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  /* The song on now is marked by weight and size, not by colour alone. */
+  .row[aria-current] .row-title {
+    font-weight: 700;
+  }
+
+  .more {
+    margin-top: var(--space-2);
+  }
+
+  /* On a phone the video stays in view while you pick the next song. */
+  @media (max-width: 999px) and (min-height: 600px) {
+    .stage:global(.is-playing) {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 10;
+      animation: none;
+    }
+
+    .stage:global(.is-playing) .screen {
+      margin-inline: calc(var(--edge) * -1);
+    }
+
+    .stage:global(.is-playing) .now {
+      margin-inline: calc(var(--edge) * -1);
+      padding: var(--space-1) var(--edge);
+      background: var(--haze-deep);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .scene {
+      display: grid;
+      grid-template: 'title stage' auto 'list stage' 1fr / minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--space-8);
+      min-height: 100svh;
+      padding-top: calc(var(--header-h) + var(--space-3));
+    }
+
+    .title {
+      grid-area: title;
+    }
+
+    .stage {
+      grid-area: stage;
+      align-self: center;
+    }
+
+    .list {
+      grid-area: list;
+      margin-top: 0;
+    }
+
+    .row {
+      padding-block: 0.25rem;
+    }
+  }
+</style>

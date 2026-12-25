@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coverSchema, photoSchema, projectSchema } from './schemas';
+import { coverSchema, gallerySchema, photoSchema, projectSchema } from './schemas';
 
 const cover = {
   id: 'sample-cover',
@@ -88,5 +88,19 @@ describe('photoSchema', () => {
     expect(
       photoSchema.safeParse({ id: 'x', instagram: 'https://www.instagram.com/someone/' }).success,
     ).toBe(false);
+  });
+});
+
+describe('gallerySchema', () => {
+  const photo = { id: 'otaru-canal', alt: '運河', place: '小樽', month: '2026-11', order: 1 };
+
+  it('accepts a complete entry', () => {
+    expect(gallerySchema.parse(photo)).toEqual(photo);
+  });
+
+  it('rejects a missing description and malformed months', () => {
+    expect(gallerySchema.safeParse({ ...photo, alt: ' ' }).success).toBe(false);
+    expect(gallerySchema.safeParse({ ...photo, month: '2026-13' }).success).toBe(false);
+    expect(gallerySchema.safeParse({ ...photo, month: '2026-11-18' }).success).toBe(false);
   });
 });

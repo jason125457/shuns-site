@@ -8,44 +8,56 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--bg);
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + var(--space-2));
+  scroll-padding-top: var(--header-h);
+  scrollbar-color: var(--line) transparent;
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.7;
+  line-height: 1.75;
   text-rendering: optimizeLegibility;
 }
 
-/* Film grain: one fixed SVG noise layer above everything, never intercepting clicks. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+::selection {
+  background: var(--fg);
+  color: var(--bg);
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.2;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
-p {
+h2 {
+  font-size: var(--text-heading);
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+p,
+ul,
+ol,
+figure {
   margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
 }
 
 img,
@@ -56,49 +68,41 @@ iframe {
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  text-underline-offset: 0.3em;
 }
 
 a:hover {
-  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
-.container {
+/* One scene per section: it fills the screen at least, and owns a haze palette (data-palette). */
+.scene {
   width: 100%;
-  max-width: var(--content-max);
+  max-width: var(--page-max);
+  /* The padding below already clears the fixed header. */
+  scroll-margin-top: calc(var(--header-h) * -1);
   margin-inline: auto;
-  padding-inline: var(--space-2);
-}
-
-@media (min-width: 640px) {
-  .container {
-    padding-inline: var(--space-4);
-  }
+  padding: calc(var(--header-h) + var(--space-6)) var(--edge) var(--space-12);
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0 1rem;
+  padding: 0 1.5rem;
   border: 1px solid var(--fg);
-  border-radius: var(--radius);
-  color: var(--fg);
-  font-size: var(--text-sm);
   text-decoration: none;
+  white-space: nowrap;
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
 }
 
@@ -107,39 +111,16 @@ a:hover {
   color: var(--bg);
 }
 
-.button-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+/* Text links keep a 44px target without looking like buttons. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
 }
 
-.button-primary:hover {
-  border-color: var(--fg);
-  background: var(--fg);
-  color: var(--bg);
-}
-
-/* Section reveal: only hidden once JS has opted in, so content never stays invisible without it. */
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
-}
-
-.js-reveal [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Film-edge style metadata line, e.g. 2026.10 ▸ COVER 07 */
-.meta {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+.muted {
   color: var(--fg-muted);
-  text-transform: uppercase;
 }
 
 .sr-only {
@@ -152,6 +133,43 @@ a:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Scene change: things come out of the haze as they enter and go back into it as they leave.
+   Browsers without scroll-driven animations simply show everything. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dissolve {
+      animation: dissolve linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes dissolve {
+      entry 0% {
+        opacity: 0;
+        filter: blur(var(--dissolve-blur, 18px));
+      }
+      entry 65% {
+        opacity: 1;
+        filter: blur(0);
+      }
+      exit 45% {
+        opacity: 1;
+        filter: blur(0);
+      }
+      exit 100% {
+        opacity: 0;
+        filter: blur(var(--dissolve-blur, 18px));
+      }
+    }
+  }
+}
+
+/* Blurring large areas while scrolling is too much for many phones; they get the fade only. */
+@media (max-width: 767px) {
+  :root {
+    --dissolve-blur: 0px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

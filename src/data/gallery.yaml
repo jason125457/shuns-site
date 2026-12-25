@@ -1,0 +1,36 @@
+# 首頁攝影區的照片，依 order 由小到大，一張一張顯示。照原本的比例，不裁切、不調色。
+# 目前是暫用圖：翻唱封面一張，加上 2026 年 11 月北海道旅行影片的截圖；等 Shun 給照片原檔再換。
+# 欄位：
+#   id     代號，小寫英文、數字、連字號，不能重複
+#   image  照片檔，放在 src/assets/photos/
+#   alt    照片內容，給看不到圖的人聽
+#   place  地點
+#   month  （選填）拍攝年月，格式 2026-11；不確定就不要寫
+#   order  排序，越小越前面
+
+- id: taipei-101
+  image: ../assets/photos/taipei-101.jpg
+  alt: 夕陽剛落下的台北，101 亮著燈，天空由橘轉藍
+  place: 台北
+  order: 1
+
+- id: hakodate-slope
+  image: ../assets/photos/hakodate-slope.jpg
+  alt: 石板坡道一路往下通到海，路旁是修剪過的枯樹
+  place: 函館
+  month: 2026-11
+  order: 2
+
+- id: hakodate-dusk
+  image: ../assets/photos/hakodate-dusk.jpg
+  alt: 傍晚從山上往下看函館，海灣兩側的街燈剛亮起
+  place: 函館
+  month: 2026-11
+  order: 3
+
+- id: otaru-warehouse
+  image: ../assets/photos/otaru-warehouse.jpg
+  alt: 紅磚倉庫倒映在運河水面上
+  place: 小樽
+  month: 2026-11
+  order: 4

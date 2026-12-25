@@ -5,7 +5,7 @@ shuns.fyi（舊網域 shuns.site）：Shun 的作品集網站（翻唱、AI 專�
 ## 先讀
 
 1. `PLAN.md`：範圍、階段、已確定的決定
-2. `design-system/MASTER.md`：視覺規範（A「底片暗房」），有 `pages/<頁名>.md` 時以該檔為準
+2. `design-system/MASTER.md`：視覺規範（「迷霧」，2026-12-24 起；只有深色），有 `pages/<頁名>.md` 時以該檔為準
 3. `HANDOFF.md`：網域、Cloudflare、環境備忘
 
 ## 規則
